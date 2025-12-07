@@ -1,0 +1,7 @@
+{
+  "name": "CheatScreen",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
