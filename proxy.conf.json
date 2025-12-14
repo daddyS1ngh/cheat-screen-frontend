@@ -1,8 +1,12 @@
 {
-    "/stream": {
-        "target": "http://localhost:5109",
-        "secure": false,
-        "changeOrigin": true,
-        "logLevel": "debug"
-    }
+  "/stream": {
+    "target": "http://localhost:5109",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/capture": {
+    "target": "http://localhost:5109",
+    "secure": false,
+    "changeOrigin": true
+  }
 }

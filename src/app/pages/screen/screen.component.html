@@ -1,0 +1,45 @@
+<section class="on-screen-section">
+  <div class="container">
+    <header class="header">
+      <h2>🖥️ Windows Screen Mirror</h2>
+      <span class="badge" *ngIf="isTesting">TESTING MODE</span>
+    </header>
+
+    <div class="controls">
+      <div class="control">
+        <label>FPS</label>
+        <input type="number" [(ngModel)]="fps" min="1" max="60" />
+      </div>
+
+      <div class="control">
+        <label>Quality</label>
+        <input type="number" [(ngModel)]="quality" min="10" max="95" />
+      </div>
+
+      <div class="control">
+        <label>Scale</label>
+        <input type="number" [(ngModel)]="scale" min="0.1" max="1" step="0.1" />
+      </div>
+
+      <div class="actions">
+        <button class="primary" (click)="apply()">Apply</button>
+        <button class="secondary" (click)="capture()">📸 Capture</button>
+
+        <!-- NEW BUTTON -->
+        <button class="testing" (click)="toggleTesting()">
+          {{ isTesting ? "🟢 Go Live" : "🧪 Testing Mode" }}
+        </button>
+      </div>
+    </div>
+
+    <p class="tip">Tip: Lower <b>Scale</b> or <b>Quality</b> on slow Wi-Fi.</p>
+
+    <div class="preview">
+      @if (!isTesting) {
+      <img [src]="streamSrc" />
+      } @else {
+      <img src="../../../assets/on-testing.png" />
+      }
+    </div>
+  </div>
+</section>

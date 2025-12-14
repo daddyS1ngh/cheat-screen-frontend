@@ -1,0 +1,135 @@
+.on-screen-section {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1f2937, #020617);
+  padding: 20px;
+  color: #e5e7eb;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+}
+
+.badge {
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #000;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.6);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  background: #020617;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #1e293b;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  input {
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #e5e7eb;
+    outline: none;
+
+    &:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.primary {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: white;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+}
+
+.secondary {
+  background: #020617;
+  color: #e5e7eb;
+  border: 1px solid #334155;
+
+  &:hover {
+    background: #020617;
+    box-shadow: 0 0 0 1px #38bdf8;
+  }
+}
+
+.tip {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.preview {
+  margin-top: 20px;
+
+  img {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid #1e293b;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  }
+}
+
+.testing {
+  background: linear-gradient(135deg, #f97316, #facc15);
+  color: #000;
+  box-shadow: 0 10px 30px rgba(250, 204, 21, 0.4);
+
+  &:hover {
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.5);
+  }
+}
