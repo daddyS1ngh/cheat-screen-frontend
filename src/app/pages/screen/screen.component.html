@@ -1,45 +1,213 @@
 <section class="on-screen-section">
-  <div class="container">
-    <header class="header">
-      <h2>🖥️ Windows Screen Mirror</h2>
-      <span class="badge" *ngIf="isTesting">TESTING MODE</span>
+  <div class="mirror-app">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="app-title">
+        <div class="app-logo">
+          <ion-icon name="desktop-outline"></ion-icon>
+        </div>
+        <div class="app-title-text">
+          <h1>ScreenSync Pro</h1>
+          <p>Windows Screen Mirroring with Precision Control</p>
+        </div>
+      </div>
+
+      <div class="status-badge" [class.testing]="isTestingMode">
+        <span class="pulse-dot"></span>
+        <span>{{ getStatusText() }}</span>
+      </div>
     </header>
 
-    <div class="controls">
-      <div class="control">
-        <label>FPS</label>
-        <input type="number" [(ngModel)]="fps" min="1" max="60" />
+    <!-- Content -->
+    <div class="app-content">
+      <!-- Controls Panel -->
+      <div class="controls-panel">
+        <h3 class="section-title">
+          <ion-icon name="options-outline"></ion-icon>
+          Stream Configuration
+        </h3>
+
+        <!-- FPS -->
+        <div class="input-control">
+          <div class="control-label">
+            <span>Frames Per Second</span>
+            <span class="control-value">{{ fps }}</span>
+          </div>
+          <input
+            type="number"
+            min="1"
+            max="60"
+            [value]="fps"
+            (input)="updateFps($event)"
+            class="number-input"
+            id="fpsInput"
+          />
+          <div class="range-display">
+            <span>1 (Low)</span>
+            <span>60 (High)</span>
+          </div>
+        </div>
+
+        <!-- Quality -->
+        <div class="input-control">
+          <div class="control-label">
+            <span>Quality (%)</span>
+            <span class="control-value">{{ quality }}</span>
+          </div>
+          <input
+            type="number"
+            min="10"
+            max="95"
+            [value]="quality"
+            (input)="updateQuality($event)"
+            class="number-input"
+            id="qualityInput"
+          />
+          <div class="range-display">
+            <span>10 (Low)</span>
+            <span>95 (High)</span>
+          </div>
+        </div>
+
+        <!-- Scale -->
+        <div class="input-control">
+          <div class="control-label">
+            <span>Scale Factor</span>
+            <span class="control-value">{{ scale }}</span>
+          </div>
+          <input
+            type="number"
+            min="0.1"
+            max="1.0"
+            step="0.1"
+            [value]="scale"
+            (input)="updateScale($event)"
+            class="number-input"
+            id="scaleInput"
+          />
+          <div class="range-display">
+            <span>0.1 (Small)</span>
+            <span>1.0 (Full)</span>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="action-buttons">
+          <button
+            class="action-btn primary"
+            (click)="applySettings()"
+            [disabled]="isApplyingSettings"
+          >
+            @if(isApplyingSettings){
+            <ion-icon name="sync-outline" class="spin"></ion-icon>
+            } @else{
+            <ion-icon name="checkmark-outline"></ion-icon>
+            }
+
+            {{ isApplyingSettings ? "Applying..." : "Apply Settings" }}
+          </button>
+
+          <button
+            class="action-btn"
+            [class.primary]="isTestingMode"
+            [class.warning]="!isTestingMode"
+            (click)="toggleTestingMode()"
+          >
+            @if(isTestingMode){
+            <ion-icon name="play-outline"></ion-icon>
+            } @else {
+            <ion-icon name="flask-outline"></ion-icon>
+            }
+            {{ getTestingButtonText() }}
+          </button>
+        </div>
+
+        <!-- Tip -->
+        <div class="tip-box">
+          <p>
+            <strong>Performance Tip:</strong> Lower <strong>Scale</strong> or
+            <strong>Quality</strong> values improve streaming on slow networks.
+            Testing Mode lets you preview changes safely.
+          </p>
+        </div>
       </div>
 
-      <div class="control">
-        <label>Quality</label>
-        <input type="number" [(ngModel)]="quality" min="10" max="95" />
-      </div>
+      <!-- Preview Section -->
+      <div class="preview-section">
+        <div class="preview-header">
+          <h3 class="preview-title">
+            <ion-icon name="tv-outline"></ion-icon>
+            Live Screen Preview
+          </h3>
+          <div class="connection-info">
+            <span class="connection-dot"></span>
+            <span>Connected to Windows 11 Desktop</span>
+          </div>
+        </div>
 
-      <div class="control">
-        <label>Scale</label>
-        <input type="number" [(ngModel)]="scale" min="0.1" max="1" step="0.1" />
-      </div>
+        <div class="screen-container">
+          <img
+            [src]="screenSrc"
+            alt="Screen Preview"
+            class="screen-preview"
+            [class.capturing]="isCapturing"
+          />
 
-      <div class="actions">
-        <button class="primary" (click)="apply()">Apply</button>
-        <button class="secondary" (click)="capture()">📸 Capture</button>
+          <!-- Capture Button -->
+          <div class="capture-btn-container">
+            <button
+              class="capture-btn"
+              (click)="captureScreen()"
+              [disabled]="isCapturing || isTestingMode"
+            >
+              <ion-icon name="camera-outline"></ion-icon>
+              {{ isCapturing ? "Captured!" : "Capture" }}
+            </button>
+          </div>
 
-        <!-- NEW BUTTON -->
-        <button class="testing" (click)="toggleTesting()">
-          {{ isTesting ? "🟢 Go Live" : "🧪 Testing Mode" }}
-        </button>
+          <!-- Testing Overlay -->
+          <!-- <div class="testing-overlay" *ngIf="isTestingMode">
+            <div class="testing-icon">
+              <ion-icon name="flask-outline"></ion-icon>
+            </div>
+            <div class="testing-text">
+              <h3>Testing Mode Active</h3>
+              <p>
+                You're previewing stream settings. No data is being broadcasted.
+                Click "Go Live" to start streaming.
+              </p>
+            </div>
+          </div> -->
+        </div>
       </div>
     </div>
 
-    <p class="tip">Tip: Lower <b>Scale</b> or <b>Quality</b> on slow Wi-Fi.</p>
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="copyright">
+        &copy; 2023 ScreenSync Pro v2.5 • Windows Screen Mirroring
+      </div>
+      <div class="footer-links">
+        <a href="#">
+          <ion-icon name="help-circle-outline"></ion-icon>
+          Support
+        </a>
+        <a href="#">
+          <ion-icon name="document-text-outline"></ion-icon>
+          Docs
+        </a>
+        <a href="#">
+          <ion-icon name="settings-outline"></ion-icon>
+          Settings
+        </a>
+      </div>
+    </footer>
 
-    <div class="preview">
-      @if (!isTesting) {
-      <img [src]="streamSrc" />
-      } @else {
-      <img src="../../../assets/on-testing.png" />
-      }
+    <!-- Notification -->
+    @if(showNotification){
+    <div class="notification">
+      {{ notificationMessage }}
     </div>
+    }
   </div>
 </section>

@@ -5,6 +5,21 @@ import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalo
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
 import { provideHttpClient } from '@angular/common/http';
+import { addIcons } from 'ionicons';
+import {
+  desktopOutline,
+  optionsOutline,
+  tvOutline,
+  cameraOutline,
+  flaskOutline,
+  checkmarkOutline,
+  syncOutline,
+  helpCircleOutline,
+  documentTextOutline,
+  settingsOutline,
+  playOutline
+} from 'ionicons/icons';
+
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -13,4 +28,18 @@ bootstrapApplication(AppComponent, {
     provideHttpClient(),
     provideRouter(routes, withPreloading(PreloadAllModules)),
   ],
+});
+
+addIcons({
+  'desktop-outline': desktopOutline,
+  'options-outline': optionsOutline,
+  'tv-outline': tvOutline,
+  'camera-outline': cameraOutline,
+  'flask-outline': flaskOutline,
+  'checkmark-outline': checkmarkOutline,
+  'sync-outline': syncOutline,
+  'help-circle-outline': helpCircleOutline,
+  'document-text-outline': documentTextOutline,
+  'settings-outline': settingsOutline,
+  'play-outline': playOutline
 });
