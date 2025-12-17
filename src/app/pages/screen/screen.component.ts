@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonIcon } from '@ionic/angular/standalone';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-screen',
@@ -14,6 +15,8 @@ export class ScreenComponent implements OnInit {
   fps: number = 30;
   quality: number = 85;
   scale: number = 0.8;
+
+  backendBaseUrl = environment.baseUrl;
 
   // App State
   isTestingMode: boolean = true;
@@ -51,7 +54,7 @@ export class ScreenComponent implements OnInit {
   // Capture screenshot
   captureScreen(): void {
     this.isCapturing = true;
-    const url = `/capture?quality=95&scale=1&_=${Date.now()}`;
+    const url = `${this.backendBaseUrl}/capture?quality=95&scale=1&_=${Date.now()}`;
     const a = document.createElement('a');
     a.href = url;
     a.download = '';
@@ -70,6 +73,7 @@ export class ScreenComponent implements OnInit {
     this.isTestingMode = !this.isTestingMode;
 
     if (this.isTestingMode) {
+      this.screenSrc = '../../../assets/on-testing.png';
       this.showNotificationMessage('Testing mode enabled - Previewing changes');
     } else {
       this.screenSrc = this.makeSrc();
@@ -93,7 +97,7 @@ export class ScreenComponent implements OnInit {
   }
 
   makeSrc() {
-    return `/stream?fps=${this.fps}&quality=${this.quality}&scale=${
+    return `${this.backendBaseUrl}/stream?fps=${this.fps}&quality=${this.quality}&scale=${
       this.scale
     }&_=${Date.now()}`;
   }
