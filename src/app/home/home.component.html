@@ -1,442 +1,96 @@
-<section class="home-section">
-  <div class="page">
-    <!-- HEADER -->
-    <header>
-      <div class="container">
-        <nav class="nav">
-          <div class="logo">
-            <div class="logo-mark">PD</div>
-            <div>
-              <div class="logo-text-main">ProctoDesk</div>
-              <div class="logo-text-sub">Exam Replay & Study Assistant</div>
-            </div>
-          </div>
-          <div class="nav-links">
-            <a href="#features">Features</a>
-            <a href="#how-it-works">How it works</a>
-            <a href="#pricing">Plans</a>
-            <a href="#contact">Contact</a>
-            <button class="btn btn-ghost" type="button">Sign in</button>
-            <button class="btn btn-primary" type="button" (click)="goToPages()">Try free →</button>
-          </div>
-        </nav>
+<section class="home-wrapper">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>
+        Mirror Your Windows Screen<br />
+        <span>With Precision Control</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        High-performance screen mirroring with FPS, quality, and scale control.
+        Test safely before going live.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/pages/on-screen" class="btn primary">
+          <ion-icon name="desktop-outline"></ion-icon>
+          Start Streaming
+        </a>
+
+        <a class="btn secondary">
+          <ion-icon name="flask-outline"></ion-icon>
+          Try Testing Mode
+        </a>
       </div>
-    </header>
+    </div>
 
-    <main>
-      <!-- HERO -->
-      <section class="section" class="hero">
-        <div class="container">
-          <div class="hero-grid">
-            <div>
-              <div class="eyebrow">
-                <span class="eyebrow-dot"></span>
-                Turn every exam into a study resource
-              </div>
-              <h1 class="hero-title">
-                Record your <span>exam screen</span> and revise every question
-                later.
-              </h1>
-              <p class="hero-subtitle">
-                ProctoDesk lets students capture their desktop during online
-                exams or mock tests so they can replay questions, review their
-                answers, and learn from mistakes after the test is over.
-              </p>
+    <div class="hero-visual">
+      <img src="../../assets/home-preview.png" alt="ScreenSync Preview" />
+    </div>
+  </div>
 
-              <div class="hero-actions">
-                <button class="btn btn-primary" type="button" (click)="goToPages()">
-                  Start a practice recording
-                </button>
-                <button class="btn btn-ghost" type="button">
-                  Watch how it works
-                </button>
-              </div>
+  <!-- FEATURES -->
+  <div class="features">
+    <h2>Why ScreenSync Pro?</h2>
 
-              <div class="hero-badges">
-                <div class="hero-badge">
-                  <span class="hero-badge-pill">For students</span>
-                  <span>Keep question screens for revision.</span>
-                </div>
-                <div class="hero-badge">
-                  <span class="hero-badge-pill">For mock tests</span>
-                  <span>Perfect for self-practice at home.</span>
-                </div>
-              </div>
-
-              <p class="hero-note">
-                ⚠️ Always follow your school or exam board rules. Use ProctoDesk
-                only where recording is allowed (e.g., self-practice, mock
-                exams, or permitted online tests).
-              </p>
-
-              <div class="metrics">
-                <div class="metric-card">
-                  <div class="metric-value">2x</div>
-                  <div class="metric-label">
-                    Faster revision by watching your own exams
-                  </div>
-                </div>
-                <div class="metric-card">
-                  <div class="metric-value">100+</div>
-                  <div class="metric-label">Practice sessions tracked</div>
-                </div>
-                <div class="metric-card">
-                  <div class="metric-value">0</div>
-                  <div class="metric-label">
-                    Extra apps to install – runs in browser
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- HERO VISUAL -->
-            <div class="hero-visual" aria-hidden="true">
-              <div class="hero-screen">
-                <div class="hero-screen-header">
-                  <div class="window-dots">
-                    <span class="window-dot red"></span>
-                    <span class="window-dot yellow"></span>
-                    <span class="window-dot green"></span>
-                  </div>
-                  <span style="font-size: 0.7rem; color: #9ca3af">
-                    chemistry_midterm_review.webm
-                  </span>
-                </div>
-                <div class="hero-screen-body">
-                  <div class="screen-main">
-                    <div class="screen-title">
-                      Recording · Question paper on screen
-                    </div>
-                    <div class="screen-monitor">
-                      <div class="screen-preview">
-                        <div class="screen-preview-cell"></div>
-                        <div class="screen-preview-cell"></div>
-                        <div class="screen-preview-cell"></div>
-                        <div class="screen-preview-cell"></div>
-                        <div class="screen-preview-cell"></div>
-                        <div class="screen-preview-cell"></div>
-                        <div class="screen-preview-cell"></div>
-                        <div class="screen-preview-cell"></div>
-                      </div>
-                      <div class="screen-status-row">
-                        <span class="chip success">
-                          <span class="dot"></span>
-                          Recording · 01:18:24
-                        </span>
-                        <span class="chip note"> ⏸ Add bookmark at Q.21 </span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="screen-side">
-                    <div class="timeline">
-                      <div class="timeline-item">
-                        <span class="timeline-label"
-                          >Bookmark: Tough MCQ (Q.7)</span
-                        >
-                        <span class="timeline-pill">00:09:13</span>
-                      </div>
-                      <div class="timeline-item">
-                        <span class="timeline-label"
-                          >Bookmark: Long answer (Q.12)</span
-                        >
-                        <span class="timeline-pill">00:32:48</span>
-                      </div>
-                      <div class="timeline-item">
-                        <span class="timeline-label"
-                          >Bookmark: Revise later (Q.21)</span
-                        >
-                        <span class="timeline-pill">01:05:02</span>
-                      </div>
-                      <div class="control-bar">
-                        <span class="control-pill">
-                          ⏺ Capture exam screen only
-                        </span>
-                        <div class="progress">
-                          <div class="progress-bar"></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div style="font-size: 0.76rem; color: #9ca3af">
-                      After the exam, replay your recording, pause at any
-                      question, and practice solving it again with no time
-                      pressure.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- END HERO VISUAL -->
-          </div>
-        </div>
-      </section>
-
-      <!-- FEATURES -->
-      <section class="section" id="features">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-kicker">FEATURES</div>
-            <h2 class="section-title">
-              Your exam becomes your personal question bank.
-            </h2>
-            <p class="section-subtitle">
-              ProctoDesk is built for self-study. Record your exam screen, mark
-              important questions, and review everything in your own time.
-            </p>
-          </div>
-
-          <div class="features-grid">
-            <article class="feature-card">
-              <div class="feature-icon">🖥</div>
-              <h3 class="feature-title">Screen recording in the browser</h3>
-              <p class="feature-text">
-                Capture exactly what you see during an online exam or mock test
-                — the question paper, options, diagrams, and your navigation.
-              </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">🎥</div>
-              <h3 class="feature-title">Replay like a video class</h3>
-              <p class="feature-text">
-                After the test, watch your attempt like a movie. Pause, rewind,
-                and re-try each question without the exam pressure.
-              </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">🔖</div>
-              <h3 class="feature-title">Bookmarks for tricky questions</h3>
-              <p class="feature-text">
-                Add bookmarks during the exam on questions you’re unsure about
-                so you can jump directly to them later while revising.
-              </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">📸</div>
-              <h3 class="feature-title">Save key frames as images</h3>
-              <p class="feature-text">
-                Export important questions as images so you can keep them in
-                your notes, flashcards, or PDF revision sets.
-              </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">📊</div>
-              <h3 class="feature-title">Attempt analytics</h3>
-              <p class="feature-text">
-                Track how much time you spent per question, which ones you
-                skipped, and where you hesitated, so you can improve your
-                strategy.
-              </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">✅</div>
-              <h3 class="feature-title">Designed for honest self-practice</h3>
-              <p class="feature-text">
-                Use ProctoDesk for mock tests or allowed exams. Our goal is to
-                help you learn from your own attempts, not break exam rules.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- HOW IT WORKS -->
-      <section class="section" id="how-it-works">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-kicker">HOW IT WORKS</div>
-            <h2 class="section-title">
-              From test day to revision day in 3 simple steps.
-            </h2>
-          </div>
-          <div class="steps">
-            <article class="step-card">
-              <h3 class="step-title">1. Start recording before your test</h3>
-              <p class="step-text">
-                Open ProctoDesk in your browser, choose which screen or window
-                to capture, and click “Start recording” before the exam or mock
-                test begins.
-              </p>
-            </article>
-            <article class="step-card">
-              <h3 class="step-title">2. Focus fully on solving questions</h3>
-              <p class="step-text">
-                Attempt the test as usual. If you see a tough question, hit a
-                quick bookmark shortcut so you can revisit it later.
-              </p>
-            </article>
-            <article class="step-card">
-              <h3 class="step-title">
-                3. After the test, study from your attempt
-              </h3>
-              <p class="step-text">
-                Replay the full recording, pause on any question screen, take
-                screenshots, and add notes. Turn your exam into a custom study
-                material.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- PLANS / PRICING -->
-      <section class="section" id="pricing">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-kicker">PLANS</div>
-            <h2 class="section-title">
-              Start free, upgrade when your practice grows.
-            </h2>
-          </div>
-
-          <div class="pricing-grid">
-            <div class="pricing-card">
-              <div class="pricing-tag">For individuals</div>
-              <div class="pricing-name">Student Starter</div>
-              <div class="pricing-price">Free</div>
-              <div class="pricing-meta">
-                Perfect for one student self-practice.
-              </div>
-              <ul class="pricing-features">
-                <li><span class="check"></span> Up to 5 recordings / month</li>
-                <li><span class="check"></span> Basic bookmarks</li>
-                <li><span class="check"></span> Export screenshots</li>
-              </ul>
-              <button class="btn btn-ghost" type="button">Start free</button>
-            </div>
-
-            <div class="pricing-card highlight">
-              <div class="pricing-tag">Most popular</div>
-              <div class="pricing-name">Exam Prep Plus</div>
-              <div class="pricing-price">$4 / month</div>
-              <div class="pricing-meta">For serious exam aspirants.</div>
-              <ul class="pricing-features">
-                <li><span class="check"></span> Unlimited recordings</li>
-                <li><span class="check"></span> Advanced bookmarks & notes</li>
-                <li><span class="check"></span> Timeline analytics</li>
-              </ul>
-              <button class="btn btn-primary" type="button">
-                Upgrade plan
-              </button>
-            </div>
-
-            <div class="pricing-card">
-              <div class="pricing-tag">For groups</div>
-              <div class="pricing-name">Study Group / Coaching</div>
-              <div class="pricing-price">Let’s talk</div>
-              <div class="pricing-meta">
-                Share recordings & build question banks.
-              </div>
-              <ul class="pricing-features">
-                <li><span class="check"></span> Multiple student accounts</li>
-                <li><span class="check"></span> Shared collections</li>
-                <li><span class="check"></span> Priority support</li>
-              </ul>
-              <button class="btn btn-ghost" type="button">Contact us</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT / CTA -->
-      <section class="section" id="contact">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-kicker">GET STARTED</div>
-            <h2 class="section-title">
-              Turn your next test into revision material.
-            </h2>
-            <p class="section-subtitle">
-              Enter your email and we’ll send you a link to try ProctoDesk with
-              a sample mock test recording.
-            </p>
-          </div>
-
-          <div
-            style="
-              max-width: 480px;
-              margin: 0 auto;
-              padding: 1.5rem 1.3rem;
-              border-radius: var(--radius-xl);
-              border: 1px solid rgba(31, 41, 55, 0.9);
-              background: radial-gradient(circle at top left, #020617, #020617);
-              box-shadow: var(--shadow-subtle);
-            "
-          >
-            <form>
-              <div style="display: flex; flex-direction: column; gap: 0.8rem">
-                <label style="font-size: 0.86rem">
-                  Email address
-                  <input
-                    type="email"
-                    required
-                    placeholder="you@example.com"
-                    style="
-                      width: 100%;
-                      margin-top: 0.25rem;
-                      padding: 0.6rem 0.7rem;
-                      border-radius: 999px;
-                      border: 1px solid rgba(55, 65, 81, 0.9);
-                      background: rgba(15, 23, 42, 0.9);
-                      color: var(--text-main);
-                      font-size: 0.86rem;
-                      outline: none;
-                    "
-                  />
-                </label>
-                <label style="font-size: 0.86rem">
-                  What are you preparing for?
-                  <input
-                    type="text"
-                    placeholder="E.g., GATE, CAT, college exams"
-                    style="
-                      width: 100%;
-                      margin-top: 0.25rem;
-                      padding: 0.6rem 0.7rem;
-                      border-radius: 999px;
-                      border: 1px solid rgba(55, 65, 81, 0.9);
-                      background: rgba(15, 23, 42, 0.9);
-                      color: var(--text-main);
-                      font-size: 0.86rem;
-                      outline: none;
-                    "
-                  />
-                </label>
-                <button
-                  class="btn btn-primary"
-                  type="submit"
-                  style="justify-content: center"
-                >
-                  Get mock test demo
-                </button>
-                <p
-                  style="
-                    font-size: 0.75rem;
-                    color: var(--text-muted);
-                    margin: 0;
-                  "
-                >
-                  Please only use ProctoDesk where recording is allowed. Always
-                  respect your exam’s rules and policies.
-                </p>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="container">
-        <div class="footer-inner">
-          <div>© <span id="year"></span> ProctoDesk. All rights reserved.</div>
-          <div class="footer-links">
-            <a href="#features">Features</a>
-            <a href="#pricing">Plans</a>
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-          </div>
-        </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <ion-icon name="options-outline"></ion-icon>
+        <h3>Precision Control</h3>
+        <p>Adjust FPS, quality, and scale in real time.</p>
       </div>
-    </footer>
+
+      <div class="feature-card">
+        <ion-icon name="speedometer-outline"></ion-icon>
+        <h3>Low Latency</h3>
+        <p>Optimized streaming for smooth screen updates.</p>
+      </div>
+
+      <div class="feature-card">
+        <ion-icon name="flask-outline"></ion-icon>
+        <h3>Testing Mode</h3>
+        <p>Preview changes safely before going live.</p>
+      </div>
+
+      <div class="feature-card">
+        <ion-icon name="camera-outline"></ion-icon>
+        <h3>Instant Capture</h3>
+        <p>Capture high-quality screenshots anytime.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="steps">
+    <h2>How It Works</h2>
+
+    <div class="step-list">
+      <div class="step">
+        <span>1</span>
+        <p>Open ScreenSync Pro</p>
+      </div>
+
+      <div class="step">
+        <span>2</span>
+        <p>Configure stream settings</p>
+      </div>
+
+      <div class="step">
+        <span>3</span>
+        <p>Go live or capture screenshots</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta">
+    <h2>Ready to Start Streaming?</h2>
+    <p>Launch the screen mirroring console and take control.</p>
+
+    <a routerLink="/pages/on-screen" class="btn primary large">
+      <ion-icon name="play-outline"></ion-icon>
+      Launch Screen Console
+    </a>
   </div>
 </section>

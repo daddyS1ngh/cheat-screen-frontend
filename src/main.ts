@@ -17,7 +17,9 @@ import {
   helpCircleOutline,
   documentTextOutline,
   settingsOutline,
-  playOutline
+  playOutline,
+  speedometer,
+  speedometerOutline
 } from 'ionicons/icons';
 
 
@@ -41,5 +43,6 @@ addIcons({
   'help-circle-outline': helpCircleOutline,
   'document-text-outline': documentTextOutline,
   'settings-outline': settingsOutline,
-  'play-outline': playOutline
+  'play-outline': playOutline,
+  'speedometer-outline': speedometerOutline
 });
