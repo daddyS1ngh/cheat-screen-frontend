@@ -17,7 +17,7 @@ export class ScreenComponent implements OnInit {
   quality: number = 85;
   scale: number = 0.8;
 
-  backendBaseUrl = environment.baseUrl;
+  backendBaseUrl = environment.production ? environment.baseUrl : '';
 
   // App State
   isTestingMode: boolean = true;

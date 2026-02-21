@@ -1,11 +1,11 @@
 {
   "/stream": {
-    "target": "http://localhost:5109",
+    "target": "https://localhost:7250",
     "secure": false,
     "changeOrigin": true
   },
   "/capture": {
-    "target": "http://localhost:5109",
+    "target": "https://localhost:7250",
     "secure": false,
     "changeOrigin": true
   }
